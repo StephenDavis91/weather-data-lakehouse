@@ -1,0 +1,33 @@
+name: 'weather_lakehouse'
+version: '1.0.0'
+config-version: 2
+
+profile: 'weather_lakehouse'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  weather_lakehouse:
+    # Bronze layer - raw data with minimal transformation
+    bronze:
+      +materialized: view
+      +schema: bronze
+    
+    # Silver layer - cleaned and standardized data
+    silver:
+      +materialized: table
+      +schema: silver
+    
+    # Gold layer - business-ready aggregated data
+    gold:
+      +materialized: table
+      +schema: gold

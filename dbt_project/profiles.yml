@@ -1,0 +1,11 @@
+weather_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '/opt/airflow/data/weather_lakehouse.duckdb'
+      schema: main
+      threads: 4
+      extensions:
+        - parquet
+        - httpfs

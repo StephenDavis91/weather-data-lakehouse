@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: bronze_weather_observations_raw
+    description: "Raw weather observations from NOAA API stored as parquet files"
+    columns:
+      - name: station_id
+        description: "Unique identifier for the weather station"
+        tests:
+          - not_null
+      
+      - name: timestamp
+        description: "Timestamp of the weather observation"
+        tests:
+          - not_null
+
+  - name: silver_weather_observations
+    description: "Cleaned and standardized weather observations with unit conversions"
+    columns:
+      - name: observation_id
+        description: "Unique identifier for each observation (MD5 hash)"
+        tests:
+          - unique
+          - not_null
+      
+      - name: station_id
+        description: "Unique identifier for the weather station"
+        tests:
+          - not_null
+      
+      - name: observation_timestamp
+        description: "Timestamp of the weather observation"
+        tests:
+          - not_null
+      
+      - name: temperature_f
+        description: "Temperature in Fahrenheit"
+        tests:
+          - not_null
+      
+      - name: humidity_percent
+        description: "Relative humidity percentage"
+      
+      - name: is_valid_temperature
+        description: "Flag indicating if temperature reading is within valid range"
+
+  - name: gold_daily_weather_summary
+    description: "Daily aggregated weather statistics by station"
+    columns:
+      - name: station_id
+        description: "Unique identifier for the weather station"
+        tests:
+          - not_null
+      
+      - name: observation_date
+        description: "Date of observations"
+        tests:
+          - not_null
+      
+      - name: observation_count
+        description: "Number of observations for the day"
+        tests:
+          - not_null
+      
+      - name: avg_temperature_f
+        description: "Average temperature for the day in Fahrenheit"
